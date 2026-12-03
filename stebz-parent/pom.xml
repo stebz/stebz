@@ -79,7 +79,7 @@
     <aspectj.version>1.9.27</aspectj.version>
     <opentest4j.version>1.3.0</opentest4j.version>
     <allure.version>3.1.1</allure.version>
-    <qase.version>4.1.66</qase.version>
+    <qase.version>4.1.67</qase.version>
     <reportportal.version>5.4.15</reportportal.version>
     <testit.version>4.2.5</testit.version>
     <rxjava.version>2.2.21</rxjava.version>
