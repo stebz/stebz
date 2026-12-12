@@ -16,8 +16,37 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  MAVEN_OPTS: >-
+    -Dmaven.wagon.http.retryHandler.count=5
+    -Dmaven.wagon.http.retryHandler.requestsSentEnabled=true
+    -Daether.connector.http.retryHandler.count=5
+    -Daether.connector.http.retryHandler.serviceUnavailable=429,502,503,504
+
 jobs:
+  maven-cache:
+    name: Prepare Maven cache
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Cache Maven dependencies
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-
+      - name: Download Maven dependencies
+        run: mvn -B -ntp dependency:go-offline -DskipTests -Dgpg.skip=true
+
   tests:
+    needs: maven-cache
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
